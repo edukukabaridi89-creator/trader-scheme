@@ -1,0 +1,145 @@
+<xml xmlns="https://developers.google.com/blockly/xml" is_dbot="true" collection="false">
+  <variables>
+    <variable id="eos_stake">Stake</variable>
+    <variable id="lM(APL#malJ%||o-j?:Q">Ticks</variable>
+    <variable id="M;r4L%A;$-m+Pj`+,BG`">Martingale</variable>
+    <variable id="s=(|R%#Tfro1RGg$T`ix">Take Profit</variable>
+    <variable id="6TmMTa+8J=bU43;7o5xW">Stop Loss</variable>
+  <variable type="" id="ptv_Next_Stake" islocal="false" iscloud="false">Next Stake</variable><variable type="" id="ptv_Total" islocal="false" iscloud="false">Total</variable></variables>
+  <block type="trade_definition" id="eos_trade_def" deletable="false" x="0" y="60">
+    <field name="PARAM_LABEL">NONE</field>
+    <statement name="TRADE_OPTIONS">
+      <block type="trade_definition_market" id="eos_market" deletable="false" movable="false">
+        <field name="MARKET_LIST">synthetic_index</field>
+        <field name="SUBMARKET_LIST">random_index</field>
+        <field name="SYMBOL_LIST">1HZ100V</field>
+        <next>
+          <block type="trade_definition_tradetype" id="eos_tradetype" deletable="false" movable="false">
+            <field name="TRADETYPECAT_LIST">digits</field>
+            <field name="TRADETYPE_LIST">evenodd</field>
+            <next>
+              <block type="trade_definition_contracttype" id="eos_contracttype" deletable="false" movable="false">
+                <field name="TYPE_LIST">both</field>
+                <next>
+                  <block type="trade_definition_candleinterval" id="eos_candle" deletable="false" movable="false">
+                    <field name="CANDLEINTERVAL_LIST">60</field>
+                    <next>
+                      <block type="trade_definition_restartbuysell" id="eos_restart" deletable="false" movable="false">
+                        <field name="TIME_MACHINE_ENABLED">FALSE</field>
+                        <next>
+                          <block type="trade_definition_restartonerror" id="eos_restarterror" deletable="false" movable="false">
+                            <field name="RESTARTONERROR">TRUE</field>
+                            <next>
+                              <block type="trade_definition_speedtrading" id="eos_speed" deletable="false" movable="false">
+                                <field name="SPEED_TRADING">FALSE</field>
+                                <next>
+                                  <block type="trade_definition_bulkcount" id="eos_bulk" deletable="false" movable="false">
+                                    <field name="BULK_COUNT">1</field>
+                                    <next>
+                                      <block type="trade_definition_volatilityfilter" id="eos_chartlord" deletable="false" movable="false">
+                                        <field name="ENABLED_LIST">DISABLE</field>
+                                        <field name="THRESHOLD">70</field>
+                                        <field name="STRATEGY_LIST">EVEN</field>
+                                        <field name="TICK_COUNT">15</field>
+                                        <field name="BARRIER_DIGIT">5</field>
+                                        <field name="MULTI_MARKET_LIST">ENABLE</field>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+    <statement name="INITIALIZATION">
+      <block type="variables_set"><field name="VAR" id="eos_stake" variabletype="">Stake</field><value name="VALUE"><block type="math_number"><field name="NUM">1</field></block></value><next><block type="variables_set"><field name="VAR" id="M;r4L%A;$-m+Pj`+,BG`" variabletype="">Martingale</field><value name="VALUE"><block type="math_number"><field name="NUM">2</field></block></value><next><block type="variables_set"><field name="VAR" id="s=(|R%#Tfro1RGg$T`ix" variabletype="">Take Profit</field><value name="VALUE"><block type="math_number"><field name="NUM">10</field></block></value><next><block type="variables_set"><field name="VAR" id="6TmMTa+8J=bU43;7o5xW" variabletype="">Stop Loss</field><value name="VALUE"><block type="math_number"><field name="NUM">30</field></block></value><next><block type="variables_set"><field name="VAR" id="ptv_Next_Stake" variabletype="">Next Stake</field><value name="VALUE"><block type="variables_get"><field name="VAR" id="eos_stake" variabletype="">Stake</field></block></value><next><block type="variables_set"><field name="VAR" id="ptv_Total" variabletype="">Total</field><value name="VALUE"><block type="math_number"><field name="NUM">0</field></block></value><next><block type="text_print" id="PMs.d,,a~{at`D6P|Tzd" collapsed="true">
+        <value name="TEXT">
+          <shadow type="text" id="YVN-O0u~0Ur{W6[fFDF,">
+            <field name="TEXT">Hello you are using The Charlord Ai 😊 to trade Even Odd,All the Best</field>
+          </shadow>
+        </value>
+        <next><block type="variables_set" id="fJqs)Vdq(p?Nj?UhJ.1R">
+                                <field name="VAR" id="lM(APL#malJ%||o-j?:Q">Ticks</field>
+                                <value name="VALUE">
+                                  <block type="math_number" id="3V7q.-7[g{ySj[6Nbo.?">
+                                    <field name="NUM">1</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </next></block>
+    </next></block></next></block></next></block></next></block></next></block></next></block></statement>
+    <statement name="SUBMARKET">
+      <block type="trade_definition_tradeoptions" id="eos_tradeoptions">
+        <mutation has_first_barrier="false" has_second_barrier="false" has_prediction="false" />
+        <field name="DURATIONTYPE_LIST">t</field>
+        <value name="DURATION">
+          <shadow type="math_number" id="eos_dur_shadow">
+            <field name="NUM">1</field>
+          </shadow>
+          <block type="variables_get" id="+bwM.GmJFyPCjy,!n09K">
+            <field name="VAR" id="lM(APL#malJ%||o-j?:Q">Ticks</field>
+          </block>
+        </value>
+        <value name="AMOUNT">
+          <shadow type="math_number" id="eos_amt_shadow">
+            <field name="NUM">1</field>
+          </shadow>
+          <block type="variables_get" id="eos_amt_var">
+            <field name="VAR" id="ptv_Next_Stake">Next Stake</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+  <block type="after_purchase" id="eos_after_purchase" x="1083" y="60">
+    <statement name="AFTERPURCHASE_STACK">
+      <block type="math_change"><field name="VAR" id="ptv_Total" variabletype="">Total</field><value name="DELTA"><block type="read_details"><field name="DETAIL_INDEX">4</field></block></value><next><block type="controls_if"><mutation else="1" /><value name="IF0"><block type="contract_check_result"><field name="CHECK_RESULT">win</field></block></value><statement name="DO0"><block type="variables_set"><field name="VAR" id="ptv_Next_Stake" variabletype="">Next Stake</field><value name="VALUE"><block type="variables_get"><field name="VAR" id="eos_stake" variabletype="">Stake</field></block></value></block></statement><statement name="ELSE"><block type="variables_set"><field name="VAR" id="ptv_Next_Stake" variabletype="">Next Stake</field><value name="VALUE"><block type="math_arithmetic"><field name="OP">MULTIPLY</field><value name="A"><block type="variables_get"><field name="VAR" id="ptv_Next_Stake" variabletype="">Next Stake</field></block></value><value name="B"><block type="variables_get"><field name="VAR" id="M;r4L%A;$-m+Pj`+,BG`" variabletype="">Martingale</field></block></value></block></value></block></statement><next><block type="controls_if"><mutation else="1" /><value name="IF0"><block type="logic_compare"><field name="OP">GTE</field><value name="A"><block type="variables_get"><field name="VAR" id="ptv_Total" variabletype="">Total</field></block></value><value name="B"><block type="variables_get"><field name="VAR" id="s=(|R%#Tfro1RGg$T`ix" variabletype="">Take Profit</field></block></value></block></value><statement name="DO0"><block type="notify"><field name="NOTIFICATION_TYPE">success</field><field name="NOTIFICATION_SOUND">silent</field><value name="MESSAGE"><shadow type="text"><field name="TEXT">Take profit reached. Bot stopped.</field></shadow></value></block></statement><statement name="ELSE"><block type="controls_if"><mutation else="1" /><value name="IF0"><block type="logic_compare"><field name="OP">LTE</field><value name="A"><block type="variables_get"><field name="VAR" id="ptv_Total" variabletype="">Total</field></block></value><value name="B"><block type="math_arithmetic"><field name="OP">MINUS</field><value name="A"><block type="math_number"><field name="NUM">0</field></block></value><value name="B"><block type="variables_get"><field name="VAR" id="6TmMTa+8J=bU43;7o5xW" variabletype="">Stop Loss</field></block></value></block></value></block></value><statement name="DO0"><block type="notify"><field name="NOTIFICATION_TYPE">warn</field><field name="NOTIFICATION_SOUND">silent</field><value name="MESSAGE"><shadow type="text"><field name="TEXT">Stop loss reached. Bot stopped.</field></shadow></value></block></statement><statement name="ELSE"><block type="trade_again" /></statement></block></statement></block></next></block></next></block></statement>
+  </block>
+  <block type="before_purchase" id="eos_before_purchase" deletable="false" x="0" y="1128">
+    <statement name="BEFOREPURCHASE_STACK">
+      <block type="controls_if" id="eos_chartlord_if">
+        <value name="IF0">
+          <block type="logic_compare" id="eos_market_found">
+            <field name="OP">NEQ</field>
+            <value name="A">
+              <block type="chartlord_best_market" id="eos_chartlord_best">
+                <field name="CONDITION">ABOVE</field>
+                <field name="BARRIER">BOTH</field>
+                <value name="THRESHOLD">
+                  <block type="math_number" id="eos_threshold">
+                    <field name="NUM">70</field>
+                  </block>
+                </value>
+                <value name="TICK_COUNT">
+                  <block type="math_number" id="eos_ticks">
+                    <field name="NUM">15</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <value name="B">
+              <block type="text" id="eos_empty_market">
+                <field name="TEXT" />
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="purchase" id="eos_purchase">
+            <field name="PURCHASE_LIST">DIGITEVEN</field>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+</xml>
